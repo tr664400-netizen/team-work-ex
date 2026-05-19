@@ -1,7 +1,0 @@
-{
-  "/(auth)/login/page": "app/(auth)/login/page.js",
-  "/api/transfers/route": "app/api/transfers/route.js",
-  "/(dashboard)/dashboard/transfers/new/page": "app/(dashboard)/dashboard/transfers/new/page.js",
-  "/(dashboard)/dashboard/page": "app/(dashboard)/dashboard/page.js",
-  "/(dashboard)/dashboard/active/page": "app/(dashboard)/dashboard/active/page.js"
-}
