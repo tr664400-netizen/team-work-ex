@@ -1,0 +1,109 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  USER
+  VIEWER
+}
+
+enum TransferStatus {
+  ACTIVE
+  DONE
+}
+
+model User {
+  id           String     @id @default(cuid())
+  username     String     @unique
+  password     String
+  fullName     String
+  role         Role       @default(USER)
+  isActive     Boolean    @default(true)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  assignedTransfers Transfer[] @relation("AssignedUser")
+  auditLogs         AuditLog[]
+}
+
+model Agent {
+  id        String     @id @default(cuid())
+  name      String
+  phone     String?
+  email     String?
+  isActive  Boolean    @default(true)
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  transfers Transfer[]
+}
+
+model Transfer {
+  id              String         @id @default(cuid())
+  customerName    String
+  description     String?
+  feePaid         Decimal        @default(0) @db.Decimal(18, 2)
+  feeReceived     Decimal        @default(0) @db.Decimal(18, 2)
+  startDate       DateTime       @default(now())
+  endDate         DateTime?
+  completedAt     DateTime?
+  status          TransferStatus @default(ACTIVE)
+
+  // چک‌لیست مراحل
+  documentsReceived Boolean @default(false)
+  finalSheetSent    Boolean @default(false)
+  customerConfirmed Boolean @default(false)
+  isCompleted       Boolean @default(false)
+
+  assignedUserId String
+  assignedUser   User   @relation("AssignedUser", fields: [assignedUserId], references: [id])
+
+  agentId String
+  agent   Agent  @relation(fields: [agentId], references: [id])
+
+  documents Document[]
+  auditLogs AuditLog[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status])
+  @@index([customerName])
+  @@index([assignedUserId])
+  @@index([agentId])
+  @@index([createdAt])
+}
+
+model Document {
+  id         String   @id @default(cuid())
+  name       String
+  url        String
+  size       Int?
+  mimeType   String?
+  transferId String
+  transfer   Transfer @relation(fields: [transferId], references: [id], onDelete: Cascade)
+  uploadedAt DateTime @default(now())
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  details    String?
+  entityType String
+  entityId   String
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  transferId String?
+  transfer   Transfer? @relation(fields: [transferId], references: [id])
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([userId])
+  @@index([createdAt])
+}

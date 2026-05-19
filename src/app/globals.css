@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --brand-dark:   #0d0f1a;
+  --brand-card:   #141627;
+  --brand-border: #1e2240;
+  --brand-muted:  #6b7280;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background: var(--brand-dark);
+  color: #e2e8f0;
+  font-family: 'Vazirmatn', sans-serif;
+  min-height: 100vh;
+}
+
+/* اسکرول‌بار سفارشی */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--brand-card); }
+::-webkit-scrollbar-thumb { background: var(--brand-border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #3a3dc8; }
+
+/* انیمیشن‌های ورود */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes slideIn {
+  from { opacity: 0; transform: translateX(20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fade-in  { animation: fadeIn  0.4s ease forwards; }
+.animate-slide-up { animation: slideUp 0.4s ease forwards; }
+.animate-slide-in { animation: slideIn 0.3s ease forwards; }
+.animate-scale-in { animation: scaleIn 0.3s ease forwards; }
+
+/* کارت‌های شیشه‌ای */
+.glass {
+  background: rgba(20, 22, 39, 0.8);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* ردیف‌های وضعیت */
+.row-active { background: rgba(239, 68, 68, 0.08); }
+.row-active:hover { background: rgba(239, 68, 68, 0.14); }
+.row-done   { background: rgba(34, 197, 94, 0.08); }
+.row-done:hover { background: rgba(34, 197, 94, 0.14); }
+
+/* اسکلتون لودینگ */
+.skeleton {
+  background: linear-gradient(90deg, var(--brand-card) 25%, var(--brand-border) 50%, var(--brand-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+  border-radius: 6px;
+}
